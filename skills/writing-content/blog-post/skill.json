@@ -1,0 +1,21 @@
+{
+  "name": "blog-post",
+  "displayName": "Blog Post Writer",
+  "version": "1.0.0",
+  "description": "Writes engaging technical blog posts from a topic or outline. Produces posts with a strong hook, clear structure, concrete examples, and a memorable conclusion.",
+  "skillType": "prompt-template",
+  "author": {
+    "name": "FoundryStash",
+    "handle": "MdJunaidAhmed16"
+  },
+  "license": "MIT",
+  "category": "writing-content",
+  "tags": ["writing", "blog", "technical-writing", "content", "devrel"],
+  "examples": [
+    {
+      "title": "Write a post about a new feature",
+      "input": { "topic": "How we built real-time collaboration in 3 days" },
+      "output": "A full blog post draft with hook, problem statement, solution walkthrough, and takeaways"
+    }
+  ]
+}

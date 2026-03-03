@@ -1,0 +1,21 @@
+{
+  "name": "standup",
+  "displayName": "Daily Standup Writer",
+  "version": "1.0.0",
+  "description": "Generates a clear, concise daily standup update from your recent git activity, todos, or a quick brain dump. Never stare at a blank standup form again.",
+  "skillType": "prompt-template",
+  "author": {
+    "name": "FoundryStash",
+    "handle": "MdJunaidAhmed16"
+  },
+  "license": "MIT",
+  "category": "productivity",
+  "tags": ["standup", "productivity", "meetings", "agile", "scrum"],
+  "examples": [
+    {
+      "title": "From git log",
+      "input": { "context": "Yesterday: fixed auth bug, reviewed 2 PRs. Today: working on search feature." },
+      "output": "Yesterday: Fixed session bug causing users to be logged out unexpectedly (PR #42). Reviewed PRs #40 and #41.\nToday: Implementing full-text search for the skills browse page.\nBlockers: None."
+    }
+  ]
+}

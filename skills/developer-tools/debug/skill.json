@@ -1,0 +1,21 @@
+{
+  "name": "debug",
+  "displayName": "Debug Assistant",
+  "version": "1.0.0",
+  "description": "Systematically diagnoses bugs using a hypothesis-driven approach. Reads error messages, traces execution, identifies root causes, and proposes targeted fixes.",
+  "skillType": "agent-workflow",
+  "author": {
+    "name": "FoundryStash",
+    "handle": "MdJunaidAhmed16"
+  },
+  "license": "MIT",
+  "category": "developer-tools",
+  "tags": ["debugging", "error-handling", "troubleshooting", "root-cause"],
+  "examples": [
+    {
+      "title": "TypeError debugging",
+      "input": { "error": "TypeError: Cannot read properties of undefined (reading 'map')" },
+      "output": "The array is undefined before the async fetch completes. Add a loading state guard."
+    }
+  ]
+}

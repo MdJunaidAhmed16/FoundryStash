@@ -1,0 +1,21 @@
+{
+  "name": "code-review",
+  "displayName": "Code Review",
+  "version": "1.0.0",
+  "description": "Performs a thorough code review covering correctness, security, performance, readability, and edge cases. Gives actionable feedback with severity levels.",
+  "skillType": "prompt-template",
+  "author": {
+    "name": "FoundryStash",
+    "handle": "MdJunaidAhmed16"
+  },
+  "license": "MIT",
+  "category": "developer-tools",
+  "tags": ["code-review", "security", "best-practices", "quality"],
+  "examples": [
+    {
+      "title": "Review a function",
+      "input": { "code": "async function getUser(id) { return db.query(`SELECT * FROM users WHERE id = ${id}`) }" },
+      "output": "🔴 CRITICAL: SQL injection vulnerability — use parameterized queries"
+    }
+  ]
+}

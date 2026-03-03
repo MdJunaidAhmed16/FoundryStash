@@ -1,0 +1,21 @@
+{
+  "name": "test-writer",
+  "displayName": "Test Writer",
+  "version": "1.0.0",
+  "description": "Writes unit and integration tests for your code. Covers happy paths, edge cases, and error conditions. Supports Jest, Vitest, and Playwright.",
+  "skillType": "prompt-template",
+  "author": {
+    "name": "FoundryStash",
+    "handle": "MdJunaidAhmed16"
+  },
+  "license": "MIT",
+  "category": "developer-tools",
+  "tags": ["testing", "jest", "vitest", "unit-tests", "tdd"],
+  "examples": [
+    {
+      "title": "Test a utility function",
+      "input": { "function": "function slugify(text) { return text.toLowerCase().replace(/\\s+/g, '-') }" },
+      "output": "it('converts spaces to hyphens', () => { expect(slugify('Hello World')).toBe('hello-world') })"
+    }
+  ]
+}

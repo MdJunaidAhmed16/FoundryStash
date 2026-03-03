@@ -1,0 +1,21 @@
+{
+  "name": "explain-code",
+  "displayName": "Explain Code",
+  "version": "1.0.0",
+  "description": "Explains any piece of code in plain English. Adapts explanation depth to the complexity of the code — from a one-liner to a full architecture walkthrough.",
+  "skillType": "prompt-template",
+  "author": {
+    "name": "FoundryStash",
+    "handle": "MdJunaidAhmed16"
+  },
+  "license": "MIT",
+  "category": "developer-tools",
+  "tags": ["learning", "documentation", "onboarding", "understanding"],
+  "examples": [
+    {
+      "title": "Explain a reducer",
+      "input": { "code": "const reducer = (state, action) => ({ ...state, ...action.payload })" },
+      "output": "This is a Redux-style reducer that merges the current state with the payload from an action, creating a new state object without mutating the original."
+    }
+  ]
+}

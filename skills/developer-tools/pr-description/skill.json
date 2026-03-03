@@ -1,0 +1,21 @@
+{
+  "name": "pr-description",
+  "displayName": "Pull Request Description",
+  "version": "1.0.0",
+  "description": "Writes a complete, structured pull request description from your branch diff. Includes summary, motivation, changes, and testing checklist.",
+  "skillType": "prompt-template",
+  "author": {
+    "name": "FoundryStash",
+    "handle": "MdJunaidAhmed16"
+  },
+  "license": "MIT",
+  "category": "developer-tools",
+  "tags": ["git", "pull-request", "github", "code-review", "documentation"],
+  "examples": [
+    {
+      "title": "Feature PR",
+      "input": { "branch": "feat/user-auth" },
+      "output": "## Summary\n- Add GitHub OAuth sign-in\n- Persist sessions with Drizzle adapter\n\n## Test plan\n- [ ] Sign in with GitHub works\n- [ ] Session persists on refresh"
+    }
+  ]
+}

@@ -1,14 +1,26 @@
 {
   "name": "commit",
-  "displayName": "Git Commit",
+  "displayName": "Git Commit Message",
   "version": "1.0.0",
-  "description": "Creates well-formatted git commit messages following conventional commits spec",
-  "skillType": "prompt",
+  "description": "Generates clear, conventional commit messages by analyzing your staged changes. Follows the Conventional Commits spec with smart scope detection.",
+  "skillType": "prompt-template",
   "author": {
-    "name": "MdJunaid",
+    "name": "FoundryStash",
     "handle": "MdJunaidAhmed16"
   },
   "license": "MIT",
   "category": "developer-tools",
-  "tags": ["git", "commits", "conventional-commits"]
+  "tags": ["git", "commits", "conventional-commits", "version-control"],
+  "examples": [
+    {
+      "title": "Feature commit",
+      "input": { "changes": "Added user authentication with GitHub OAuth" },
+      "output": "feat(auth): add GitHub OAuth sign-in flow"
+    },
+    {
+      "title": "Bug fix commit",
+      "input": { "changes": "Fixed null pointer when user has no profile image" },
+      "output": "fix(profile): handle null image URL gracefully"
+    }
+  ]
 }
