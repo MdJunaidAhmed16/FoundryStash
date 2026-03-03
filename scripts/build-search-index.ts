@@ -4,7 +4,6 @@
  *
  * Usage: npx tsx scripts/build-search-index.ts
  */
-import "dotenv/config";
 import { writeFileSync, mkdirSync } from "fs";
 import { join } from "path";
 import MiniSearch from "minisearch";
