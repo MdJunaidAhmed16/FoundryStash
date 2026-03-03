@@ -1,0 +1,51 @@
+name: Publish Skill on Merge
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "skills/**"
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Find changed skill directories
+        id: changed_skills
+        run: |
+          CHANGED=$(git diff --name-only HEAD~1 HEAD | grep '^skills/' | cut -d'/' -f1-3 | sort -u)
+          echo "dirs=$CHANGED" >> $GITHUB_OUTPUT
+
+      - name: Publish changed skills
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          echo "${{ steps.changed_skills.outputs.dirs }}" | while IFS= read -r dir; do
+            if [ -n "$dir" ] && [ -d "$dir" ]; then
+              echo "Publishing: $dir"
+              npx tsx scripts/publish-skill.ts "$dir"
+            fi
+          done
+
+      - name: Trigger Vercel rebuild
+        env:
+          VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -n "$VERCEL_DEPLOY_HOOK_URL" ]; then
+            curl -X POST "$VERCEL_DEPLOY_HOOK_URL"
+          fi

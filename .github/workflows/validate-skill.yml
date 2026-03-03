@@ -1,0 +1,52 @@
+name: Validate Skill Submission
+
+on:
+  pull_request:
+    paths:
+      - "skills/**"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install validation dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Find changed skill directories
+        id: changed_skills
+        run: |
+          CHANGED=$(git diff --name-only ${{ github.event.pull_request.base.sha }} ${{ github.sha }} | grep '^skills/' | cut -d'/' -f1-3 | sort -u)
+          echo "dirs=$CHANGED" >> $GITHUB_OUTPUT
+
+      - name: Validate changed skills
+        run: |
+          echo "${{ steps.changed_skills.outputs.dirs }}" | while IFS= read -r dir; do
+            if [ -n "$dir" ] && [ -d "$dir" ]; then
+              echo "Validating: $dir"
+              node scripts/validate-skill.js "$dir"
+            fi
+          done
+
+      - name: Check for duplicate skill IDs
+        env:
+          REGISTRY_URL: ${{ vars.REGISTRY_URL || 'http://localhost:3000' }}
+        run: |
+          echo "${{ steps.changed_skills.outputs.dirs }}" | while IFS= read -r dir; do
+            if [ -n "$dir" ] && [ -d "$dir" ]; then
+              SKILL_ID=$(node -e "const m=require('./$dir/skill.json'); console.log(m.name)")
+              echo "Checking if '$SKILL_ID' already exists..."
+              STATUS=$(curl -s -o /dev/null -w "%{http_code}" "$REGISTRY_URL/api/skills/$SKILL_ID")
+              if [ "$STATUS" = "200" ]; then
+                echo "⚠️  Skill '$SKILL_ID' already exists — this will be treated as an update"
+              fi
+            fi
+          done

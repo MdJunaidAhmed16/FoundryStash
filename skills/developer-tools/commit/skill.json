@@ -1,0 +1,14 @@
+{
+  "name": "commit",
+  "displayName": "Git Commit",
+  "version": "1.0.0",
+  "description": "Creates well-formatted git commit messages following conventional commits spec",
+  "skillType": "prompt",
+  "author": {
+    "name": "MdJunaid",
+    "handle": "MdJunaidAhmed16"
+  },
+  "license": "MIT",
+  "category": "developer-tools",
+  "tags": ["git", "commits", "conventional-commits"]
+}
